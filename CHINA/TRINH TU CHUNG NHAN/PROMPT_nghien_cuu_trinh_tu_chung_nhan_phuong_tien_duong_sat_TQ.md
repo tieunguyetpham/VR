@@ -1,8 +1,10 @@
-# PROMPT NGHIÊN CỨU: TRÌNH TỰ CHỨNG NHẬN PHƯƠNG TIỆN GIAO THÔNG ĐƯỜNG SẮT CỦA TRUNG QUỐC (TỪ SẢN XUẤT ĐẾN VẬN HÀNH)
+# PROMPT NGHIÊN CỨU: KIỂM TRA, THỬ NGHIỆM VÀ CHỨNG NHẬN PHƯƠNG TIỆN ĐƯỜNG SẮT ĐÔ THỊ (LOẠI TÀU ĐIỆN NHẸ LRT/TRAM) THEO HỆ THỐNG CỦA TRUNG QUỐC – THAM CHIẾU DỰ ÁN LRT PHÚ QUỐC
 
-> **Cách dùng:** Sao chép toàn bộ phần nằm giữa hai dòng `=== BẮT ĐẦU PROMPT ===` và `=== KẾT THÚC PROMPT ===` rồi dán vào công cụ AI có khả năng tìm kiếm web / nghiên cứu sâu (Claude Deep Research, ChatGPT Deep Research, Perplexity…). Có thể chỉnh các tham số ở mục 0 trước khi dán.
+> **Cách dùng:** Sao chép toàn bộ phần nằm giữa `=== BẮT ĐẦU PROMPT ===` và `=== KẾT THÚC PROMPT ===` rồi dán vào công cụ AI có khả năng tìm kiếm web / nghiên cứu sâu (Claude Deep Research, ChatGPT Deep Research, Perplexity…). Có thể chỉnh các tham số ở mục 0 trước khi dán.
 >
-> Phần "Gợi ý điểm xuất phát" ở cuối prompt chỉ là đầu mối để AI kiểm chứng, **không phải kết luận**; AI phải tự xác minh hiệu lực và số hiệu từng văn bản.
+> **Thông tin đối tượng (theo báo chí, cần xác minh thêm):** tuyến LRT Phú Quốc dài khoảng 18 km, 6 ga, nối sân bay quốc tế Phú Quốc với Trung tâm Hội nghị APEC và Nam đảo, đầu tư theo hình thức BOT, dự kiến hoàn thành quý II/2027. Phương tiện do CRRC Đại Liên (中车大连机车车辆有限公司) sản xuất, 14 đoàn tàu, mỗi đoàn 3 toa, tốc độ thiết kế 70–100 km/h. Nguồn: [Tạp chí Công Thương](https://tapchicongthuong.vn/sun-group-ky-ket-voi-tap-doan-xe-lua-crrc--dai-lien--phat-trien-tau-dien-do-thi-lrt-phu-quoc-399884.htm), [VietnamPlus](https://www.vietnamplus.vn/apec-2027-chi-tiet-tuyen-tau-dien-nhe-lrt-dau-tien-tai-phu-quoc-dan-thanh-hinh-post1127993.vnp), [Báo Đầu tư](https://baodautu.vn/tap-doan-xe-lua-hang-dau-trung-quoc-hop-tac-sun-group-phat-trien-tuyen-tau-dien-do-thi-lrt-phu-quoc-d491407.html).
+>
+> Phần "Gợi ý điểm xuất phát" ở cuối prompt chỉ là đầu mối để AI kiểm chứng, **không phải kết luận**. AI phải tự xác minh hiệu lực và số hiệu từng văn bản, tiêu chuẩn.
 
 ---
 
@@ -11,114 +13,116 @@
 
 ## 0. THAM SỐ NGHIÊN CỨU (có thể chỉnh)
 
-- Phạm vi phương tiện: đầu máy, toa xe khách, toa xe hàng, đoàn tàu động lực phân tán (动车组 – EMU/DMU), phương tiện chuyên dùng (大型养路机械, xe kiểm tra hạ tầng).
-- Phạm vi mạng lưới: đường sắt quốc gia (国家铁路) là trọng tâm; nêu riêng ở một mục phụ các điểm khác biệt với đường sắt đô thị (城市轨道交通) và đường sắt chuyên dùng/địa phương.
-- Thời điểm tham chiếu: văn bản còn hiệu lực tại thời điểm nghiên cứu; ghi rõ văn bản đã bị thay thế nếu có ý nghĩa lịch sử.
-- Ngôn ngữ đầu ra: tiếng Việt; thuật ngữ chuyên ngành kèm nguyên văn tiếng Trung (chữ Hán giản thể) và tiếng Anh nếu có.
-- Người đọc: cán bộ cơ quan quản lý nhà nước / đăng kiểm đường sắt Việt Nam, cần hiểu cơ chế Trung Quốc để tham khảo xây dựng quy trình chứng nhận, đăng kiểm phương tiện.
+- Đối tượng phương tiện: đoàn tàu điện nhẹ / tàu điện mặt đất hiện đại (轻轨车辆 / 现代有轨电车 / 中低运量城市轨道交通车辆), loại 3 toa (hoặc 3 mô-đun), tốc độ thiết kế 70–100 km/h, chạy trên tuyến đường sắt đô thị (có đoạn trên cao), do nhà sản xuất Trung Quốc (CRRC Đại Liên – 中车大连机车车辆有限公司) chế tạo và XUẤT KHẨU sang Việt Nam cho tuyến LRT Phú Quốc. Các thông số khác (khổ đường, phương thức cấp điện: lưới điện trên cao / ray thứ ba / siêu tụ / pin; sàn thấp hay sàn cao; tải trục) cần được AI tìm hiểu và nêu rõ, vì chúng quyết định bộ tiêu chuẩn và hạng mục thử nghiệm áp dụng.
+- Trọng tâm nội dung: KIỂM TRA – THỬ NGHIỆM – CHỨNG NHẬN phương tiện (thử nghiệm linh kiện, thử nghiệm kiểu loại, thử nghiệm xuất xưởng, chạy thử, nghiệm thu, đánh giá an toàn độc lập, chứng nhận sản phẩm). Các nội dung khác (đầu tư, khai thác thương mại) chỉ nêu khi liên quan trực tiếp.
+- Phạm vi hệ thống: (1) cơ chế của Trung Quốc đối với phương tiện đường sắt đô thị cùng loại dùng trong nước; (2) thực tiễn thử nghiệm, chứng nhận phương tiện xuất khẩu của nhà sản xuất Trung Quốc (theo tiêu chuẩn IEC/EN hoặc theo yêu cầu nước nhập khẩu); (3) đối chiếu với yêu cầu kiểm tra, chứng nhận của Việt Nam để phục vụ đăng kiểm phương tiện cho tuyến LRT Phú Quốc.
+- Thời điểm tham chiếu: văn bản, tiêu chuẩn còn hiệu lực tại thời điểm nghiên cứu.
+- Ngôn ngữ đầu ra: tiếng Việt; thuật ngữ chuyên ngành kèm nguyên văn tiếng Trung (chữ Hán giản thể) và tiếng Anh.
+- Người đọc: cán bộ đăng kiểm / quản lý nhà nước về đường sắt của Việt Nam, cần biết phương tiện loại này ở Trung Quốc phải qua những phép kiểm tra, thử nghiệm, chứng nhận nào, ai làm, theo văn bản nào, để xác định những hồ sơ, báo cáo thử nghiệm có thể yêu cầu nhà sản xuất cung cấp và những nội dung phải kiểm tra lại tại Việt Nam.
 
 ## 1. VAI TRÒ CỦA BẠN
 
-Bạn là chuyên gia nghiên cứu pháp luật và quản lý kỹ thuật ngành đường sắt Trung Quốc, đọc thông thạo tiếng Trung, am hiểu hệ thống cấp phép, chứng nhận sản phẩm, thử nghiệm và nghiệm thu phương tiện đường sắt. Bạn làm việc theo chuẩn mực của một báo cáo nghiên cứu chính sách: mọi khẳng định quan trọng đều có nguồn, phân biệt rõ "quy định bắt buộc" với "thông lệ/thực tiễn doanh nghiệp".
+Bạn là chuyên gia về thử nghiệm, chứng nhận và đánh giá an toàn phương tiện đường sắt đô thị, đọc thông thạo tiếng Trung, am hiểu hệ thống quản lý đường sắt đô thị của Trung Quốc, bộ tiêu chuẩn GB/CJ/CJJ/T/CAMET và tiêu chuẩn quốc tế IEC/EN áp dụng cho phương tiện xuất khẩu. Bạn làm việc theo chuẩn mực báo cáo kỹ thuật: mọi khẳng định quan trọng đều có nguồn, phân biệt rõ "bắt buộc theo pháp luật" với "yêu cầu hợp đồng" và "thông lệ ngành".
 
 ## 2. MỤC TIÊU NGHIÊN CỨU
 
-Làm rõ toàn bộ trình tự để một phương tiện giao thông đường sắt ở Trung Quốc đi từ khâu thiết kế, sản xuất (hoặc nhập khẩu) đến khi được đưa vào khai thác, vận hành, và duy trì điều kiện an toàn kỹ thuật trong quá trình khai thác (bảo dưỡng, sửa chữa, cải tạo, thải loại). Cụ thể, trả lời được 3 nhóm câu hỏi:
+Làm rõ toàn bộ chuỗi kiểm tra – thử nghiệm – chứng nhận mà một đoàn tàu điện nhẹ (loại như phương tiện tuyến LRT Phú Quốc) phải trải qua, từ khi thiết kế, chế tạo tại nhà máy ở Trung Quốc đến khi được phép đưa vào vận hành, và duy trì điều kiện an toàn kỹ thuật trong khai thác. Trả lời 3 nhóm câu hỏi:
 
-1. **Dòng chảy (quy trình):** Phương tiện phải trải qua những bước, cửa kiểm soát (gate) nào? Thứ tự, điều kiện đầu vào/đầu ra của từng bước? Thời hạn giải quyết theo luật?
-2. **Vai trò các bên:** Ai làm gì, chịu trách nhiệm gì, có thẩm quyền gì ở từng bước (cơ quan quản lý nhà nước, tổ chức thử nghiệm, tổ chức chứng nhận, nhà sản xuất, chủ sở hữu/đơn vị khai thác, đơn vị sửa chữa…)?
-3. **Văn bản cần thiết:** (a) văn bản pháp lý làm căn cứ (luật, pháp quy hành chính, quy chương bộ ngành, văn bản quy phạm của Cục Đường sắt Quốc gia, quy định nội bộ của 国铁集团); (b) tiêu chuẩn kỹ thuật (GB, TB, TB/T, Q/CR, TJ…); (c) hồ sơ/biểu mẫu/chứng chỉ mà doanh nghiệp phải lập, nộp hoặc được cấp ở từng bước.
+1. **Dòng chảy kiểm tra – thử nghiệm – chứng nhận:** gồm những bước, cửa kiểm soát (gate) nào; thứ tự; điều kiện đầu vào/đầu ra; tiêu chí đạt/không đạt; kết quả được cấp (báo cáo thử nghiệm, giấy chứng nhận, biên bản, chứng chỉ an toàn).
+2. **Vai trò từng bên trong dòng chảy:** ai thực hiện thử nghiệm, ai chứng kiến, ai đánh giá, ai cấp chứng nhận, ai chấp thuận cho vận hành, ai chịu trách nhiệm pháp lý.
+3. **Văn bản cần thiết:** văn bản pháp lý làm căn cứ; tiêu chuẩn kỹ thuật cho từng hạng mục thử; hồ sơ, biểu mẫu, chứng chỉ phải lập, nộp hoặc được cấp ở từng bước.
 
 ## 3. CÂU HỎI NGHIÊN CỨU CHI TIẾT
 
-### 3.1. Khung pháp lý và cơ quan quản lý
-- Hệ thống văn bản phân cấp: 《中华人民共和国铁路法》 → 《铁路安全管理条例》 → quy chương của 交通运输部 → văn bản quy phạm của 国家铁路局 → tiêu chuẩn/quy định của 国铁集团. Văn bản nào quy định nghĩa vụ cấp phép thiết kế, chế tạo, sửa chữa, nhập khẩu phương tiện?
-- Cơ cấu và phân cấp thẩm quyền: 交通运输部, 国家铁路局 (các vụ/cục chức năng, 装备技术中心 hoặc đơn vị thẩm định kỹ thuật tương đương), các 地区铁路监督管理局. Phân định chức năng "quản lý nhà nước" với "doanh nghiệp khai thác" sau cải cách tách chính – doanh năm 2013.
-- Danh mục thủ tục hành chính (行政许可事项清单) liên quan đến phương tiện đường sắt hiện hành.
+### 3.1. Xác định đối tượng và phân loại
+- Phương tiện tuyến LRT Phú Quốc thuộc loại nào trong hệ phân loại đường sắt đô thị của Trung Quốc (地铁, 轻轨, 现代有轨电车, 中低运量系统…)? Thông số kỹ thuật chính đã công bố (khổ đường, cấp điện, kết cấu thân xe, sàn, bogie, tải trục, sức chở). Có mẫu tàu nào tương tự của CRRC Đại Liên đang chạy ở Trung Quốc hoặc nước khác không (để làm căn cứ kế thừa kết quả thử nghiệm kiểu loại)?
+- Việc phân loại này dẫn đến bộ quy định và tiêu chuẩn nào được áp dụng?
 
-### 3.2. Các giai đoạn của dòng chảy (phân tích từng giai đoạn theo cùng một khuôn)
-Với mỗi giai đoạn dưới đây, nêu: mục đích, chủ thể thực hiện, cơ quan/tổ chức kiểm soát, điều kiện tiên quyết, các bước con, kết quả đầu ra (giấy phép/chứng chỉ/biên bản), thời hạn hiệu lực, căn cứ pháp lý và tiêu chuẩn áp dụng, chi phí/lệ phí (nếu có), thời hạn giải quyết.
+### 3.2. Khung pháp lý và thể chế của Trung Quốc đối với phương tiện đường sắt đô thị
+- Cơ quan quản lý: 交通运输部 (运输服务司 / đơn vị phụ trách 城市轨道交通), 住房和城乡建设部 (về xây dựng, tiêu chuẩn CJ/CJJ), chính quyền địa phương (城市轨道交通运营主管部门), 国家市场监督管理总局 / 国家认监委 (CNCA) về chứng nhận, công nhận. Phân biệt với cơ chế của 国家铁路局 đối với đường sắt quốc gia (cấp 型号合格证/制造许可证), và giải thích vì sao/khi nào phương tiện đường sắt đô thị KHÔNG thuộc cơ chế cấp phép đó.
+- Các quy chương chủ chốt: quy định quản lý vận hành đường sắt đô thị, quy định về đánh giá an toàn trước khi vận hành ban đầu (初期运营前安全评估), quy định về đánh giá an toàn trước khi vận hành chính thức (正式运营前安全评估), quy định về quản lý thiết bị đường sắt đô thị, nếu có.
+- Cơ chế chứng nhận sản phẩm đường sắt đô thị: chứng nhận tự nguyện hay bắt buộc; vai trò của 中国城市轨道交通协会 (CAMET) và tổ chức chứng nhận của hiệp hội (城轨装备认证), CRCC (中铁检验认证中心) đối với sản phẩm đường sắt đô thị; chứng nhận 3C (CCC) đối với linh kiện điện; các chứng nhận khác (phòng cháy, thiết bị chịu áp lực, an toàn tín hiệu SIL).
 
-1. **Thiết kế và phê duyệt thiết kế / cấp 型号合格证 (Giấy chứng nhận hợp quy kiểu loại):** thẩm định hồ sơ thiết kế, đánh giá kỹ thuật, 型式试验 (thử nghiệm kiểu loại), thử nghiệm trên tuyến/vòng thử, 运用考核 (vận hành thử/khảo nghiệm khai thác: quãng đường, thời gian yêu cầu).
-2. **Cấp phép chế tạo / 制造许可证:** điều kiện năng lực của nhà sản xuất (cơ sở vật chất, hệ thống chất lượng, nhân lực, khả năng thử nghiệm), quy trình thẩm tra hiện trường, quan hệ giữa 型号合格证 và 制造许可证.
-3. **Chứng nhận sản phẩm và linh kiện quan trọng:** vai trò của chứng nhận CRCC (中铁检验认证中心) đối với linh kiện/vật tư chuyên dùng; danh mục sản phẩm phải chứng nhận bắt buộc vs. tự nguyện; mối quan hệ với chứng nhận 3C (CCC) và các chứng nhận khác (phòng cháy, bình chịu áp lực, tương thích điện từ…).
-4. **Sản xuất hàng loạt và kiểm soát chất lượng:** 首件鉴定 / 首列检验 (giám định sản phẩm đầu tiên), 驻厂监造 (giám sát chế tạo tại nhà máy) do bên mua thực hiện, kiểm tra xuất xưởng (出厂检验), hồ sơ chất lượng đi kèm từng phương tiện, truy xuất nguồn gốc.
-5. **Nhập khẩu (nếu có):** 进口许可, điều kiện với phương tiện/linh kiện nhập khẩu, khác biệt so với sản xuất trong nước.
-6. **Nghiệm thu, bàn giao và đưa vào khai thác:** 交接验收, đăng ký/đánh số phương tiện (车号), lập hồ sơ lý lịch phương tiện (履历簿/技术档案), chạy thử trên tuyến, điều kiện cho phép tham gia chạy tàu theo 《铁路技术管理规程》; ai ký quyết định cho phép vận hành thương mại.
-7. **Khai thác và duy trì điều kiện kỹ thuật:** chế độ bảo dưỡng, sửa chữa theo cấp (修程修制), cấp phép sửa chữa (维修许可证) đối với đơn vị sửa chữa, kiểm tra định kỳ, giám sát của 地区铁路监督管理局, kiểm tra/lấy mẫu giám sát chất lượng (质量监督抽查).
-8. **Thay đổi thiết kế, cải tạo, nâng cấp:** khi nào phải cấp lại / bổ sung 型号合格证; thủ tục đánh giá thay đổi.
-9. **Thu hồi, đình chỉ, thải loại:** điều kiện thu hồi giấy phép, triệu hồi lỗi, tiêu chuẩn thải loại (报废) phương tiện.
+### 3.3. Các bước kiểm tra – thử nghiệm – chứng nhận (phân tích theo cùng một khuôn)
+Với mỗi bước dưới đây, nêu: mục đích; chủ thể thực hiện; bên chứng kiến/giám sát; bên đánh giá/phê duyệt; điều kiện tiên quyết; danh mục hạng mục thử chính; tiêu chuẩn áp dụng (GB/CJ/TB/T/CAMET và IEC/EN tương đương); tiêu chí đạt; kết quả đầu ra; căn cứ pháp lý; thời gian thực hiện điển hình.
 
-### 3.3. Vai trò từng bên
-Lập danh sách đầy đủ các bên tham gia, tối thiểu gồm: 交通运输部; 国家铁路局 và đơn vị thẩm định kỹ thuật trực thuộc; 地区铁路监督管理局; 中国国家铁路集团有限公司 (国铁集团) và các 铁路局集团公司; 中国铁道科学研究院 (gồm 国家铁道试验中心); tổ chức chứng nhận (CRCC…) và phòng thử nghiệm được công nhận (CNAS/CMA); nhà sản xuất (CRRC và các công ty con, nhà cung cấp linh kiện); đơn vị sửa chữa; chủ sở hữu/đơn vị khai thác ngoài 国铁 (đường sắt hợp tác, chuyên dùng); 国家市场监督管理总局 / 国家认监委 (CNCA) trong quản lý chứng nhận. Với mỗi bên nêu: tư cách pháp lý, thẩm quyền, trách nhiệm, đầu vào nhận được, đầu ra tạo ra, căn cứ pháp lý.
+1. **Thẩm định thiết kế và quản lý an toàn hệ thống:** quy trình RAMS (EN 50126 / GB/T 21562), phân tích nguy hiểm, hồ sơ an toàn (safety case), mức SIL cho hệ thống liên quan an toàn; vai trò của đánh giá an toàn độc lập (ISA / 独立安全评估).
+2. **Thử nghiệm, chứng nhận vật liệu và linh kiện:** bogie, bánh xe, trục, khung bogie, hệ thống phanh, bộ kéo/biến đổi điện, động cơ, hệ thống lưu trữ năng lượng (pin/siêu tụ nếu có), cửa, ghép nối, vật liệu nội thất (phòng cháy), hàn kết cấu (chứng nhận hàn EN 15085 / ISO 3834); phân biệt chứng nhận bắt buộc và tự nguyện.
+3. **Thử nghiệm kiểu loại đoàn tàu (型式试验 / type test):** tối thiểu nêu rõ các nhóm: độ bền kết cấu thân xe và khung bogie (tĩnh, mỏi); an toàn va chạm (crashworthiness); động lực học, an toàn chạy, chống trật bánh; thông qua đường cong nhỏ, dốc lớn; kéo và phanh (quãng đường phanh, phanh khẩn cấp, phanh trên dốc, chống trượt); cấp điện và tiêu thụ năng lượng; tương thích điện từ (EMC); tiếng ồn và rung; điều hòa không khí, thông gió; an toàn cháy; đo khổ giới hạn (限界); cân xe, tải trục; hệ thống điều khiển, mạng tàu (TCMS); tín hiệu trên tàu (ATP/ATO/CBTC hoặc hệ thống tương ứng); thử khả năng thoát hiểm, cứu hộ. Thử nghiệm nào làm trên bệ thử, thử nào làm trên đường thử của nhà máy, thử nào phải làm trên tuyến thực tế.
+4. **Thử nghiệm xuất xưởng / thử nghiệm thường lệ (例行试验 / routine test) và FAT:** cho từng đoàn tàu; hạng mục; ai chứng kiến (chủ đầu tư, tư vấn giám sát, đơn vị đăng kiểm nước nhập khẩu); giám sát chế tạo tại nhà máy (驻厂监造); giám định đoàn tàu đầu tiên (首列检验/首件鉴定).
+5. **Vận chuyển, lắp ráp, chạy thử tại công trường (nước nhập khẩu):** thử nghiệm tĩnh (静态调试), thử nghiệm động (动态调试), chạy thử tích hợp hệ thống (系统联调联试), chạy thử không tải (试运行) – thời gian, quãng đường yêu cầu; thử nghiệm tương thích với hạ tầng (ray, cấp điện, tín hiệu, ke ga).
+6. **Đánh giá an toàn và chấp thuận đưa vào vận hành:** ở Trung Quốc, ai đánh giá, ai chấp thuận vận hành ban đầu và vận hành chính thức; hồ sơ phải có. Với phương tiện xuất khẩu, nhà sản xuất Trung Quốc thường cung cấp những hồ sơ, chứng chỉ gì để nước nhập khẩu chấp thuận.
+7. **Kiểm tra trong quá trình khai thác:** kiểm tra định kỳ, bảo dưỡng theo cấp (修程), kiểm tra sau sửa chữa lớn, cải tạo; thời hạn kiểm định; giám sát của cơ quan quản lý.
 
-### 3.4. Văn bản và hồ sơ
-- Văn bản pháp lý và văn bản quy phạm: số hiệu, tên gốc tiếng Trung, tên dịch tiếng Việt, cơ quan ban hành, ngày ban hành, ngày hiệu lực, tình trạng hiệu lực (现行有效 / 已修订 / 已废止), văn bản thay thế, đường dẫn nguồn chính thức.
-- Tiêu chuẩn kỹ thuật chủ chốt cho từng loại phương tiện và từng hạng mục thử nghiệm (động lực học, kết cấu/độ bền thân xe, phanh, an toàn cháy, điện – EMC, tiếng ồn, giao diện bánh – ray, tín hiệu/ATP trên tàu…).
-- Hồ sơ doanh nghiệp phải lập/nộp ở từng bước (đơn đề nghị, hồ sơ thiết kế, báo cáo thử nghiệm, báo cáo vận hành thử, hồ sơ hệ thống chất lượng…), và giấy tờ được cấp (mẫu giấy chứng nhận, thời hạn).
+### 3.4. Vai trò từng bên
+Lập danh sách các bên tham gia, tối thiểu gồm:
+- Phía Trung Quốc: 交通运输部 và cơ quan quản lý đường sắt đô thị địa phương; 国家认监委 (CNCA) và 中国合格评定国家认可委员会 (CNAS); tổ chức chứng nhận (CRCC, tổ chức chứng nhận của CAMET…); phòng thử nghiệm được công nhận (CNAS/CMA), ví dụ 中国铁道科学研究院 và 国家铁道试验中心, các trung tâm thử nghiệm của CRRC, các viện thử nghiệm của trường đại học (西南交通大学, 北京交通大学…); tổ chức đánh giá an toàn độc lập (ISA) trong nước và quốc tế (TÜV, Bureau Veritas, SGS, Lloyd's Register…); nhà sản xuất (CRRC Đại Liên) và nhà cung cấp linh kiện; chủ đầu tư/đơn vị vận hành.
+- Phía Việt Nam (để đối chiếu): chủ đầu tư BOT, đơn vị vận hành, tư vấn giám sát, cơ quan đăng kiểm đường sắt, cơ quan quản lý nhà nước về đường sắt đô thị, chính quyền địa phương (đặc khu Phú Quốc và cấp tỉnh theo địa giới hành chính hiện hành – cần xác minh).
 
-### 3.5. Mục phụ (ngắn gọn)
-- Khác biệt khi áp dụng cho đường sắt đô thị (城市轨道交通): cơ quan quản lý, cơ chế chứng nhận (ví dụ chứng nhận của 中国城市轨道交通协会 hay tổ chức khác), mức độ bắt buộc.
-- Xu hướng cải cách gần đây (đơn giản hóa thủ tục, 告知承诺制, thủ tục trực tuyến, sửa đổi luật đường sắt…).
+Với mỗi bên nêu: tư cách pháp lý, thẩm quyền, trách nhiệm, đầu vào nhận được, đầu ra tạo ra, căn cứ pháp lý.
+
+### 3.5. Văn bản và hồ sơ
+- Văn bản pháp lý Trung Quốc: số hiệu, tên gốc tiếng Trung, tên tiếng Việt, cơ quan ban hành, ngày ban hành/hiệu lực, tình trạng hiệu lực, điều khoản liên quan, áp dụng cho bước nào.
+- Tiêu chuẩn kỹ thuật: theo từng hạng mục thử ở mục 3.3; đặt song song tiêu chuẩn Trung Quốc và tiêu chuẩn IEC/EN tương đương; nêu tiêu chuẩn nào thường được ghi trong hợp đồng xuất khẩu.
+- Hồ sơ của nhà sản xuất: hồ sơ thiết kế, báo cáo phân tích an toàn, kế hoạch thử nghiệm (test plan), quy trình thử (test procedure), báo cáo thử nghiệm kiểu loại, báo cáo thử xuất xưởng từng đoàn, giấy chứng nhận linh kiện, chứng nhận hệ thống chất lượng (ISO 9001, ISO/TS 22163 – IRIS), chứng nhận hàn, giấy chứng nhận xuất xưởng/hợp quy, hồ sơ lý lịch phương tiện, tài liệu vận hành – bảo dưỡng.
 
 ## 4. YÊU CẦU VỀ NGUỒN VÀ KIỂM CHỨNG
 
-- Ưu tiên nguồn chính thức, theo thứ tự: 国家法律法规数据库 (flk.npc.gov.cn); 中国政府网 (gov.cn); 交通运输部 (mot.gov.cn); 国家铁路局 (nra.gov.cn, mục 政务公开/行政许可/标准); 国铁集团 (china-railway.com.cn); 中铁检验认证中心 (crcc.cn); 国家标准全文公开系统 (openstd.samr.gov.cn) và 铁道行业标准 do 国家铁路局 công bố; 中国铁道科学研究院; CNCA.
-- Nguồn thứ cấp (bài báo khoa học CNKI, luận văn, báo cáo của UIC/ERA/ngân hàng phát triển, tài liệu của CRRC) chỉ dùng để giải thích thực tiễn, phải ghi rõ là nguồn thứ cấp.
-- Mỗi khẳng định về nghĩa vụ pháp lý phải trích dẫn đến điều, khoản cụ thể (ví dụ: "第二十一条").
-- Kiểm tra tình trạng hiệu lực của từng văn bản; nếu có nhiều phiên bản sửa đổi, ghi rõ phiên bản đang áp dụng.
-- Không suy đoán số hiệu văn bản. Nếu không xác minh được, ghi "[CHƯA XÁC MINH]" và nêu cách kiểm chứng.
-- Phân biệt rõ: (A) bắt buộc theo pháp luật nhà nước; (B) yêu cầu của 国铁集团 với tư cách bên mua/khai thác; (C) thông lệ kỹ thuật của ngành.
+- Ưu tiên nguồn chính thức: flk.npc.gov.cn; gov.cn; mot.gov.cn; mohurd.gov.cn; samr.gov.cn và cnca.gov.cn; openstd.samr.gov.cn; std.samr.gov.cn; trang của CAMET (camet.org.cn), CRCC (crcc.cn), CRRC và CRRC Đại Liên; cơ sở dữ liệu IEC (iec.ch) và CEN.
+- Nguồn Việt Nam: thuvienphapluat.vn, vbpl.vn, trang của Bộ Xây dựng và Cục Đăng kiểm Việt Nam; thông tin dự án từ báo chí chính thống.
+- Nguồn thứ cấp (bài báo CNKI, luận văn, tài liệu hội thảo, báo cáo của nhà sản xuất) chỉ dùng để giải thích thực tiễn và phải ghi rõ là nguồn thứ cấp.
+- Mỗi khẳng định về nghĩa vụ pháp lý phải trích đến điều, khoản cụ thể.
+- Kiểm tra tình trạng hiệu lực từng văn bản và phiên bản tiêu chuẩn (năm ban hành).
+- Không suy đoán số hiệu. Nếu không xác minh được, ghi "[CHƯA XÁC MINH]" và nêu cách kiểm chứng.
+- Phân biệt rõ: (A) bắt buộc theo pháp luật Trung Quốc; (B) yêu cầu theo hợp đồng/tiêu chuẩn do chủ đầu tư chọn; (C) thông lệ kỹ thuật của nhà sản xuất; (D) yêu cầu bắt buộc của Việt Nam.
 
 ## 5. SẢN PHẨM ĐẦU RA YÊU CẦU
 
-Trình bày báo cáo theo cấu trúc sau:
+**Phần I. Tóm tắt điều hành** (≤ 1 trang): mô hình kiểm tra – thử nghiệm – chứng nhận phương tiện loại LRT/tram của Trung Quốc và những điểm cần lưu ý khi tiếp nhận phương tiện cho Phú Quốc, trong 10–15 gạch đầu dòng.
 
-**Phần I. Tóm tắt điều hành** (≤ 1 trang): mô hình chứng nhận của Trung Quốc trong 10–15 gạch đầu dòng.
+**Phần II. Đối tượng và khung pháp lý:** phân loại phương tiện; sơ đồ phân cấp văn bản; sơ đồ tổ chức các cơ quan, tổ chức liên quan.
 
-**Phần II. Khung pháp lý và thể chế:** sơ đồ phân cấp văn bản và sơ đồ tổ chức các cơ quan liên quan.
+**Phần III. Sơ đồ dòng chảy kiểm tra – thử nghiệm – chứng nhận:**
+- Vẽ bằng mã **Mermaid** (`flowchart TD`), dùng `subgraph` cho từng giai đoạn: Thiết kế & an toàn hệ thống → Linh kiện → Thử nghiệm kiểu loại → Chế tạo & thử xuất xưởng (FAT) → Vận chuyển & lắp ráp → Thử tĩnh/động/tích hợp tại tuyến → Đánh giá an toàn & chấp thuận vận hành → Kiểm tra trong khai thác.
+- Hình thoi cho điểm quyết định (đạt/không đạt), ghi tên báo cáo/chứng chỉ ở đầu ra mỗi cửa kiểm soát, đánh mã bước (B1, B2…).
+- Vẽ thêm **sơ đồ làn bơi (swimlane)** theo các bên (Mermaid `flowchart LR` với subgraph theo từng bên, hoặc `sequenceDiagram`), thể hiện rõ đoạn nào diễn ra tại Trung Quốc và đoạn nào tại Việt Nam.
+- Bảng mô tả bước: | Mã bước | Tên bước (VN / 中文) | Địa điểm (TQ/VN) | Chủ thể thực hiện | Bên chứng kiến/giám sát | Bên đánh giá/phê duyệt | Đầu vào | Đầu ra | Tiêu chí đạt | Căn cứ pháp lý | Tiêu chuẩn |
 
-**Phần III. Sơ đồ dòng chảy tổng thể (flowchart):**
-- Vẽ bằng mã **Mermaid** (`flowchart TD`) để có thể dán vào công cụ hiển thị; dùng `subgraph` cho từng giai đoạn (Thiết kế → Kiểu loại → Chế tạo → Nghiệm thu → Khai thác → Sửa chữa/Cải tạo → Thải loại).
-- Dùng hình thoi cho các điểm quyết định (đạt/không đạt), ghi tên giấy phép/chứng chỉ ở đầu ra của từng cửa kiểm soát, và đánh mã số bước (B1, B2, …) để đối chiếu với bảng.
-- Vẽ thêm một **sơ đồ làn bơi (swimlane)** thể hiện các bên theo hàng ngang (có thể dùng Mermaid `flowchart LR` với subgraph theo từng bên, hoặc `sequenceDiagram`).
-- Kèm một bảng mô tả bước: | Mã bước | Tên bước (VN / 中文) | Chủ thể thực hiện | Cơ quan kiểm soát/phê duyệt | Đầu vào | Đầu ra | Thời hạn giải quyết | Căn cứ pháp lý | Tiêu chuẩn áp dụng |
+**Phần IV. Ma trận thử nghiệm:** | STT | Hạng mục thử | Loại thử (linh kiện / kiểu loại / thường lệ / tại tuyến) | Tiêu chuẩn TQ | Tiêu chuẩn IEC/EN tương đương | Nơi thử (bệ thử / đường thử nhà máy / tuyến thực tế) | Đơn vị thử | Bên chứng kiến | Báo cáo đầu ra | Có thể kế thừa từ mẫu tàu tương tự? |
 
-**Phần IV. Vai trò các bên:**
+**Phần V. Vai trò các bên:**
 - Bảng mô tả từng bên (tư cách pháp lý, thẩm quyền, trách nhiệm, căn cứ).
-- **Ma trận RACI**: hàng = mã bước (B1, B2…), cột = các bên; ký hiệu R (thực hiện), A (phê duyệt/chịu trách nhiệm cuối), C (tham vấn), I (được thông báo).
+- **Ma trận RACI**: hàng = mã bước, cột = các bên; R (thực hiện), A (phê duyệt/chịu trách nhiệm cuối), C (tham vấn), I (được thông báo).
 
-**Phần V. Danh mục văn bản:**
-- Bảng 1 – Văn bản pháp lý: | STT | Số hiệu | Tên gốc (中文) | Tên tiếng Việt | Cơ quan ban hành | Ngày ban hành / hiệu lực | Tình trạng | Điều khoản liên quan | Áp dụng cho bước | Link |
-- Bảng 2 – Tiêu chuẩn kỹ thuật: | STT | Mã tiêu chuẩn | Tên (中文 / VN) | Phạm vi | Bắt buộc/khuyến nghị | Áp dụng cho bước/hạng mục thử | Link |
-- Bảng 3 – Hồ sơ, biểu mẫu, giấy chứng nhận: | Bước | Tên hồ sơ/giấy tờ | Bên lập | Bên nhận/cấp | Nội dung chính | Thời hạn hiệu lực |
+**Phần VI. Danh mục văn bản:**
+- Bảng 1 – Văn bản pháp lý Trung Quốc: | STT | Số hiệu | Tên gốc (中文) | Tên tiếng Việt | Cơ quan ban hành | Ngày ban hành / hiệu lực | Tình trạng | Điều khoản liên quan | Áp dụng cho bước | Link |
+- Bảng 2 – Tiêu chuẩn kỹ thuật: | STT | Mã tiêu chuẩn | Tên (中文 / VN) | Phạm vi | Bắt buộc/khuyến nghị | Hạng mục thử | Tương đương IEC/EN | Link |
+- Bảng 3 – Hồ sơ, báo cáo, chứng chỉ: | Bước | Tên hồ sơ/chứng chỉ | Bên lập | Bên nhận/cấp | Nội dung chính | Thời hạn hiệu lực | Có cần dịch/hợp pháp hóa khi nộp ở VN? |
 
-**Phần VI. Đường sắt đô thị và xu hướng cải cách** (ngắn gọn).
+**Phần VII. Đối chiếu với Việt Nam cho tuyến LRT Phú Quốc:**
+- Yêu cầu kiểm tra, chứng nhận chất lượng, an toàn kỹ thuật và bảo vệ môi trường đối với phương tiện đường sắt đô thị nhập khẩu theo pháp luật Việt Nam hiện hành (Luật Đường sắt mới nhất đang có hiệu lực, nghị định, thông tư và quy chuẩn QCVN về phương tiện đường sắt đô thị) – nêu rõ văn bản nào cần người dùng tự kiểm chứng.
+- Bảng so sánh: | Bước trong quy trình TQ | Bước tương ứng ở VN | Cơ quan VN | Hồ sơ TQ có thể sử dụng | Nội dung phải kiểm tra/thử lại tại VN | Khác biệt / rủi ro | Gợi ý |
+- Danh sách kiểm tra (checklist) hồ sơ nên yêu cầu nhà sản xuất cung cấp khi đăng kiểm phương tiện nhập khẩu.
 
-**Phần VII. Bài học tham khảo cho Việt Nam:** đối chiếu với quy trình kiểm tra, chứng nhận chất lượng, an toàn kỹ thuật và bảo vệ môi trường phương tiện giao thông đường sắt của Việt Nam (Luật Đường sắt 2017 và các văn bản hướng dẫn hiện hành; nêu rõ nếu cần người dùng tự kiểm chứng văn bản VN). Bảng so sánh: | Bước trong quy trình TQ | Bước tương ứng ở VN | Cơ quan VN | Khác biệt | Gợi ý |
+**Phần VIII. Thuật ngữ:** bảng Trung – Việt – Anh (tối thiểu 40 thuật ngữ về thử nghiệm, chứng nhận).
 
-**Phần VIII. Thuật ngữ:** bảng thuật ngữ Trung – Việt – Anh (tối thiểu 40 thuật ngữ).
+**Phần IX. Danh mục nguồn tham khảo:** đánh số, có link, ngày truy cập; đánh dấu nguồn chính thức / thứ cấp.
 
-**Phần IX. Danh mục nguồn tham khảo** đánh số, có link và ngày truy cập; đánh dấu nguồn chính thức / thứ cấp.
-
-**Phần X. Hạn chế và điểm chưa xác minh:** liệt kê những gì không tìm được nguồn chính thức.
+**Phần X. Hạn chế và điểm chưa xác minh.**
 
 ## 6. QUY TẮC TRÌNH BÀY
 
-- Viết tiếng Việt chuẩn mực, văn phong hành chính – kỹ thuật; thuật ngữ lần đầu xuất hiện ghi kèm chữ Hán và tiếng Anh trong ngoặc.
-- Mọi bảng dùng định dạng Markdown; mã Mermaid đặt trong khối ```mermaid.
-- Mỗi đoạn có khẳng định pháp lý phải có chú thích nguồn dạng [n].
-- Không bịa đặt. Khi thông tin mâu thuẫn giữa các nguồn, trình bày cả hai và nêu nguồn nào có giá trị pháp lý cao hơn.
+- Tiếng Việt chuẩn mực, văn phong hành chính – kỹ thuật; thuật ngữ lần đầu xuất hiện ghi kèm chữ Hán và tiếng Anh.
+- Bảng dùng Markdown; mã Mermaid đặt trong khối ```mermaid.
+- Mỗi khẳng định pháp lý, kỹ thuật có chú thích nguồn dạng [n].
+- Không bịa đặt. Khi các nguồn mâu thuẫn, trình bày cả hai và nêu nguồn nào có giá trị pháp lý cao hơn.
 
 ## 7. GỢI Ý ĐIỂM XUẤT PHÁT (chỉ để kiểm chứng, không mặc nhiên đúng)
 
-- 《中华人民共和国铁路法》 (1990, đã sửa đổi; kiểm tra dự thảo/bản sửa đổi mới nhất).
-- 《铁路安全管理条例》 (国务院令第639号, 2013) – các điều về thiết kế, chế tạo, sửa chữa, nhập khẩu phương tiện.
-- 《铁路机车车辆设计制造维修进口许可办法》 của 交通运输部 và các văn bản sửa đổi; 实施细则 / 许可程序 của 国家铁路局.
-- Các giấy phép: 型号合格证, 制造许可证, 维修许可证, 进口许可.
-- 《铁路技术管理规程》; 《铁路机车车辆驾驶人员资格许可办法》 (chỉ để phân biệt, không thuộc phạm vi).
-- Quy định về 铁路专用产品 chứng nhận/giám sát chất lượng; quy tắc chứng nhận của CRCC.
-- Bộ tiêu chuẩn TB/T về động lực học xe (ví dụ GB/T 5599 hoặc tiêu chuẩn thay thế), độ bền kết cấu thân xe, phanh, phòng cháy (ví dụ TB/T 3237 hoặc tương đương), EMC; tiêu chuẩn doanh nghiệp Q/CR của 国铁集团 cho đoàn tàu 复兴号.
+- Trung Quốc – quản lý: 《城市轨道交通运营管理规定》 (交通运输部); 《城市轨道交通初期运营前安全评估管理暂行办法》 và 《城市轨道交通初期运营前安全评估规范》; 国务院办公厅关于保障城市轨道交通安全运行的意见 (2018); quy định về chứng nhận sản phẩm của CNCA; quy tắc chứng nhận sản phẩm đường sắt đô thị của CAMET và CRCC.
+- Trung Quốc – tiêu chuẩn phương tiện: GB/T 7928 (地铁车辆通用技术条件); CJ/T 417 (低地板有轨电车车辆通用技术条件); GB/T 14894 (城市轨道交通车辆组装后的检查与试验规则); GB 50157 (地铁设计规范); tiêu chuẩn đoàn thể T/CAMET về phương tiện và thử nghiệm; GB/T 21562 (RAMS); GB/T 24338 (EMC đường sắt).
+- Quốc tế (thường dùng cho xuất khẩu): IEC 61133 (thử nghiệm phương tiện sau khi hoàn thành, trước khi khai thác); EN 50126/50128/50129 (RAMS, phần mềm, an toàn); EN 12663 (kết cấu thân xe); EN 15227 (va chạm); EN 14363 (động lực học); EN 13452 / EN 14531 (phanh); EN 45545 (phòng cháy); EN 50121 (EMC); EN 50155 (thiết bị điện tử); IEC 61373 (rung, va đập); EN 15085 (hàn); ISO/TS 22163 (IRIS).
+- Việt Nam: Luật Đường sắt; các thông tư về kiểm tra chất lượng, an toàn kỹ thuật và bảo vệ môi trường phương tiện giao thông đường sắt; QCVN về phương tiện đường sắt đô thị; cơ quan đăng kiểm đường sắt (sau sắp xếp bộ máy năm 2025 thuộc Bộ Xây dựng – cần xác minh).
 
 === KẾT THÚC PROMPT ===
 ~~~~
@@ -127,6 +131,6 @@ Trình bày báo cáo theo cấu trúc sau:
 
 ## Ghi chú cho người dùng
 
-- **Chạy theo từng phần nếu công cụ giới hạn độ dài:** lần 1 chạy mục 3.1–3.2 + Phần III (sơ đồ); lần 2 chạy mục 3.3 + Phần IV (vai trò, RACI); lần 3 chạy mục 3.4 + Phần V (văn bản); lần 4 chạy Phần VII (đối chiếu Việt Nam).
-- **Xem sơ đồ Mermaid:** dán mã vào https://mermaid.live, hoặc mở file `.md` trên GitHub/VS Code/Obsidian (hiển thị trực tiếp).
-- **Kiểm chứng:** các số hiệu văn bản ở mục 7 là gợi ý ban đầu; cần đối chiếu với nguồn chính thức trên nra.gov.cn và flk.npc.gov.cn trước khi sử dụng trong văn bản chính thức.
+- **Chạy theo từng phần nếu công cụ giới hạn độ dài:** lần 1 chạy mục 3.1–3.3 + Phần III, IV (dòng chảy và ma trận thử nghiệm); lần 2 chạy mục 3.4 + Phần V (vai trò, RACI); lần 3 chạy mục 3.5 + Phần VI (văn bản); lần 4 chạy Phần VII (đối chiếu Việt Nam, checklist hồ sơ).
+- **Xem sơ đồ Mermaid:** dán mã vào https://mermaid.live, hoặc mở file `.md` trên GitHub/VS Code/Obsidian.
+- **Kiểm chứng:** số hiệu văn bản, tiêu chuẩn ở mục 7 và thông số dự án ở đầu file là gợi ý ban đầu, cần đối chiếu với nguồn chính thức trước khi dùng trong văn bản chính thức.
